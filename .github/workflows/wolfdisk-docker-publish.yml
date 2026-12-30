@@ -17,12 +17,12 @@ jobs:
         include:
           - target: x86_64-unknown-linux-musl
             arch: amd64
-            runner: self-hosted
+            runner: ubuntu-latest
           - target: aarch64-unknown-linux-musl
             arch: arm64
-            runner: self-hosted
+            runner: ubuntu-latest
 
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner }}
     defaults:
       run:
         working-directory: wolfdisk
@@ -56,7 +56,7 @@ jobs:
 
   publish:
     needs: build-binaries
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       packages: write
